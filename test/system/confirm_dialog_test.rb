@@ -21,4 +21,18 @@ class ConfirmDialogTest < ApplicationSystemTestCase
     within("dialog#confirm_dialog") { click_button "Sign out" }
     assert_no_button "Sign Out"
   end
+
+  # The browser reports a closed popup a moment later, by when the next one may be open
+  test "reopening the popup right after cancelling still lets it be confirmed" do
+    click_button "Sign Out"
+    assert_selector "dialog#confirm_dialog[open]"
+    execute_script <<~JS
+      const dialog = document.getElementById("confirm_dialog")
+      const signOut = [...document.querySelectorAll("button")].find((button) => button.textContent.trim() === "Sign Out")
+      dialog.querySelector("button[value=cancel]").click()
+      signOut.click()
+    JS
+    within("dialog#confirm_dialog") { click_button "Sign out" }
+    assert_no_button "Sign Out"
+  end
 end

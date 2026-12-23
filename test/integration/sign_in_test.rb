@@ -18,16 +18,16 @@ class SignInTest < ActionDispatch::IntegrationTest
   end
 
   test "goes back to the page that asked for sign-in, then forgets it" do
-    get round_agenda_items_path(@round)
+    get new_round_path
     assert_redirected_to signin_url
 
     post session_path, params: { username: "john", password: "tV7qLm2xRz9pWk4d" }
-    assert_redirected_to round_agenda_items_url(@round)
+    assert_redirected_to new_round_url
     assert_nil session[:intended_url]
   end
 
   test "signing in starts a fresh session" do
-    get round_agenda_items_path(@round)
+    get new_round_path
     before = session.id.to_s
 
     post session_path, params: { username: "john", password: "tV7qLm2xRz9pWk4d" }
@@ -42,9 +42,9 @@ class SignInTest < ActionDispatch::IntegrationTest
   end
 
   test "signing up keeps the page that asked for sign-in" do
-    get round_agenda_items_path(@round)
+    get new_round_path
     post users_path, params: { user: { username: "newbie", password: "tV7qLm2xRz9pWk4d" } }
-    assert_redirected_to round_agenda_items_url(@round)
+    assert_redirected_to new_round_url
     assert_equal User.find_by(username: "newbie").id, session[:user_id]
   end
 end

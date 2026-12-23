@@ -40,14 +40,31 @@ class ApplicationController < ActionController::Base
     redirect_to root_url, alert: t("flash.meeting_not_found") unless @round
   end
 
+  # My attendance in @round: by account when signed in, else as a guest on this browser
   def require_audience
-    @audience = @round.audiences.find_by(user: current_user)
-    unless @audience
-      redirect_to new_round_audience_url(@round), notice: t("flash.join_first")
-    end
+    @audience = signed_in? ? @round.audiences.find_by(user: current_user) : guest_audience(@round)
+    return if @audience
+
+    join_url = signed_in? ? new_round_audience_url(@round) : new_round_guest_url(@round)
+    redirect_to join_url, notice: t("flash.join_first")
   end
 
   private
+
+  # The guest who joined this meeting from this browser; nil once the organizer removes them
+  def guest_audience(round)
+    id = cookies.encrypted[guest_cookie(round)]
+    round.audiences.guests.find_by(id: id) if id
+  end
+
+  # Kept in its own cookie rather than the session, so closing the browser doesn't lose a guest their place
+  def remember_guest(audience)
+    cookies.encrypted[guest_cookie(audience.round)] = { value: audience.id, expires: 30.days, httponly: true, same_site: :lax }
+  end
+
+  def guest_cookie(round)
+    "guest_#{round.another_id}"
+  end
 
   # The signed-in user's chosen language, else the browser's, else English
   def switch_locale(&action)

@@ -12,7 +12,7 @@ class AgendaItemTest < ActiveSupport::TestCase
     choices = Array.new(favor, "favor") + Array.new(against, "against")
     choices.each_with_index do |choice, i|
       user = User.create!(username: "voter#{agenda_item.id}-#{i}", password: "tV7qLm2xRz9pWk4d")
-      audience = @round.audiences.create!(user: user, name: "Voter #{i}")
+      audience = @round.audiences.create!(user: user, name: "Voter #{agenda_item.id}-#{i}")
       agenda_item.votes.create!(user: user, audience: audience, choice: choice)
     end
     agenda_item.update!(decision_made: true) if decided

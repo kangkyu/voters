@@ -58,8 +58,21 @@ en:
       eyebrow: Join meeting
       intro: Become an attendee to vote on its agenda items.
       passcode_hint: The organizer announces it at the meeting.
-      will_attend_as: "You'll attend as “%{name}”."
+      name: Your name in this meeting
+      name_hint: Shown in the attendee list and minutes.
       submit: Attend
+  guests:
+    new:
+      eyebrow: Join meeting
+      intro: Enter your name to join and vote. No account needed.
+      intro_passcode: Enter your name and the passcode to join and vote. No account needed.
+      account_title: Have an account?
+      account_body: Sign in to join with it.
+      sign_in: Sign in
+      name: Your name
+      name_hint: Shown in the attendee list and minutes.
+      passcode_hint: The organizer announces it at the meeting.
+      submit: Join as a guest
   layouts:
     account_links:
       hello: Hello "%{name}"
@@ -149,6 +162,7 @@ en:
         name: Attendee Name
         remove: Remove
         rename: Rename
+        guest: Guest
         organizer: Organizer
         remove_confirm: Remove “%{name}” from this meeting?
         remove_detail: Their votes in it will be deleted.
@@ -171,7 +185,7 @@ en:
       how_title: How it works
       step1: The chair or organizer creates a meeting and sets up the agenda items to vote on.
       step2_title: Invite attendees
-      step2: Everyone signs in and joins the meeting, so each person gets exactly one vote.
+      step2: Share the meeting link. Everyone joins under their name, with or without an account, and gets one vote on each item.
       step3_title: Vote item by item
       step3: As each agenda item comes up, members cast their vote and see the result right away.
       kinds_title: Two kinds of agenda items
@@ -183,7 +197,7 @@ en:
       made_for: Made for
       audiences: Boards · Clubs · HOAs · Student councils · Associations · Churches · Unions
       cta_title: Ready for your next meeting?
-      cta_text: Set it up in a minute. Your attendees just sign in and vote.
+      cta_text: Set it up in a minute. Your attendees open the link, enter their name and vote.
       sign_in_to_join: Sign in to join
   rounds:
     new:
@@ -205,7 +219,7 @@ en:
       results: Results
       vote: Vote
       invite: Invite attendees
-      invite_hint: Share this page's address. Attendees sign in and join from there.
+      invite_hint: Share this page's address. Attendees join from there, signed in or as a guest.
       copied: Copied!
       copy: Copy link
       passcode_hint: Passcode to join. Announce it at the meeting.
@@ -215,7 +229,7 @@ en:
       new_code_button: Make new code
       turn_off: Turn off
       turn_off_confirm: Let anyone with the link join without a passcode?
-      open: Anyone with the link can join.
+      open: Anyone with the link can join, with or without an account.
       require_passcode: Require a passcode
       delete: Delete meeting
       delete_confirm: Delete this meeting?
@@ -318,6 +332,9 @@ en:
               too_few: need at least two names, one per line
         audience:
           incorrect_passcode: Passcode is incorrect
+          attributes:
+            name:
+              taken: is already used in this meeting. Add a last name or initial
         vote:
           already_cast: A vote can't be changed once cast
           attributes:
@@ -334,7 +351,6 @@ en:
               not_attendee: must be the attendee who votes
   flash:
     not_signed_in: Not logged in
-    register_to_join: "Create an account or sign in to join “%{title}”."
     already_signed_in: Already logged in
     admin_only: Admin only
     owner_only: Only the organizer can open this page.

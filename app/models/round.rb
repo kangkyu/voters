@@ -33,9 +33,10 @@ class Round < ApplicationRecord
     passcode.blank? || ActiveSupport::SecurityUtils.secure_compare(passcode, code.to_s.gsub(/\s/, ""))
   end
 
-  # Everyone attending except the organizer, who may be attending too
+  # Everyone attending except the organizer, who may be attending too. Guests have no user_id,
+  # which a plain != would leave out
   def other_attendees
-    audiences.where.not(user_id: owner_id)
+    audiences.where("audiences.user_id IS DISTINCT FROM ?", owner_id)
   end
 
   def to_param

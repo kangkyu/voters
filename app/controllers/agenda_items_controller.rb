@@ -1,5 +1,4 @@
 class AgendaItemsController < ApplicationController
-  before_action :require_signin
   before_action :set_round
   before_action :require_audience
 

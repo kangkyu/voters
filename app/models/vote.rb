@@ -1,5 +1,6 @@
 class Vote < ApplicationRecord
-  belongs_to :user
+  # Nil for a guest's vote, as on their attendee (see user_matches_audience)
+  belongs_to :user, optional: true
   belongs_to :audience
   belongs_to :agenda_item, counter_cache: true
   belongs_to :candidate, optional: true

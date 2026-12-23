@@ -17,7 +17,7 @@
             <% @audiences.each do |audience| %>
               <tr>
                 <td class="px-5 py-3"><%= render "name", audience: audience %></td>
-                <td class="px-5 py-3 text-stone-500 dark:text-stone-400"><%= audience.user.username %></td>
+                <td class="px-5 py-3 text-stone-500 dark:text-stone-400"><%= audience.guest? ? t(".guest") : audience.user.username %></td>
                 <td class="px-5 py-3 text-right">
                   <%# The organizer stays: they chose to vote when starting the meeting %>
                   <% if audience.user_id == @round.owner_id %>

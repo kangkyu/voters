@@ -1,5 +1,4 @@
 class VotesController < ApplicationController
-  before_action :require_signin
   before_action :set_round
   before_action :require_audience
   before_action :find_agenda_item
@@ -12,7 +11,7 @@ class VotesController < ApplicationController
     attributes = vote_attributes
     return head :unprocessable_entity unless attributes
 
-    @agenda_item.my_vote = @agenda_item.votes.create!(attributes.merge(audience: @audience, user: current_user))
+    @agenda_item.my_vote = @agenda_item.votes.create!(attributes.merge(audience: @audience, user: @audience.user))
     render_votes
   rescue ActiveRecord::RecordNotUnique, ActiveRecord::RecordInvalid
     # A concurrent request (double click, second tab) cast my vote first: that one stands

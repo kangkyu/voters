@@ -61,13 +61,13 @@ class VoteFlowTest < ActionDispatch::IntegrationTest
     assert Vote.exists?(vote.id)
   end
 
-  test "cannot vote before login" do
+  test "cannot vote before login or joining as a guest" do
     delete session_path
 
     assert_no_difference "Vote.count" do
       post round_agenda_item_votes_path(@round, @agenda_item), params: { choice: "favor" }
     end
-    assert_redirected_to signin_path
+    assert_redirected_to new_round_guest_path(@round)
   end
 
   test "member who has not joined the meeting cannot vote" do

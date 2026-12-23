@@ -10,8 +10,8 @@ class MeetingPasscodeTest < ActionDispatch::IntegrationTest
     post session_path, params: { username: username, password: "tV7qLm2xRz9pWk4d" }
   end
 
-  def join(passcode: nil)
-    post round_audiences_path(@round), params: { passcode: passcode }.compact
+  def join(name: "Gap", passcode: nil)
+    post round_audiences_path(@round), params: { name: name, passcode: passcode }.compact
   end
 
   test "the new meeting form leaves the passcode off unless checked" do
