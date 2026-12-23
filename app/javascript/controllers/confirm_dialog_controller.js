@@ -26,13 +26,19 @@ export default class extends Controller {
     this.detailTarget.hidden = !detail
     this.buttonTarget.textContent = form?.dataset.confirmButton || this.defaultButtonLabel
 
+    // Reopened before the last close was reported (see closed): that one was not confirmed
+    this.resolve?.(false)
     this.element.returnValue = ""
     this.element.showModal()
     return new Promise((resolve) => { this.resolve = resolve })
   }
 
   // Fires on confirm, Cancel and Escape alike; only the confirm button sets the return value
+  // The browser fires it a moment after closing: if the popup is open again by then, it's about the
+  // previous question, and must not answer this one
   closed() {
+    if (this.element.open) return
+
     this.resolve?.(this.element.returnValue === "submit")
     this.resolve = null
   }
