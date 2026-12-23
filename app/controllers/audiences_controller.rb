@@ -11,12 +11,13 @@ class AudiencesController < ApplicationController
   rate_limit to: 100, within: 10.minutes, only: :create, name: "join-by-ip",
     with: -> { redirect_to new_round_audience_url(@round), alert: t("flash.too_many_tries") }
 
+  # Each meeting has its own attendee name; the username is only a starting point
   def new
     @audience = @round.audiences.build(user: current_user, name: current_user.username)
   end
 
   def create
-    @audience = @round.audiences.build(user: current_user, name: current_user.username)
+    @audience = @round.audiences.build(user: current_user, name: params[:name].to_s.strip)
 
     unless @round.passcode_matches?(params[:passcode])
       @audience.errors.add(:base, :incorrect_passcode)

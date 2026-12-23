@@ -12,14 +12,18 @@
           <% end %>
         </ul>
       <% end %>
+      <div>
+        <%= f.label :name, t(".name"), class: "form-label text-base" %>
+        <%= f.text_field :name, value: @audience.name, required: true, autofocus: true, autocomplete: "name", class: "form-input py-2.5 text-lg sm:text-lg" %>
+        <p class="mt-1 text-sm text-stone-500 dark:text-stone-400"><%= t(".name_hint") %></p>
+      </div>
       <% if @round.passcode.present? %>
         <div>
           <%= label_tag :passcode, Audience.human_attribute_name(:passcode), class: "form-label text-base" %>
-          <%= text_field_tag :passcode, nil, required: true, inputmode: "numeric", autocomplete: "off", class: "form-input py-2.5 font-mono text-lg tracking-widest sm:text-lg" %>
+          <%= text_field_tag :passcode, params[:passcode], required: true, inputmode: "numeric", autocomplete: "off", class: "form-input py-2.5 font-mono text-lg tracking-widest sm:text-lg" %>
           <p class="mt-1 text-sm text-stone-500 dark:text-stone-400"><%= t(".passcode_hint") %></p>
         </div>
       <% end %>
-      <p class="text-base"><%= t(".will_attend_as", name: @audience.name) %></p>
       <%= f.submit t(".submit"), class: "btn-primary w-full py-3 text-lg" %>
     <% end %>
   </div>

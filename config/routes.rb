@@ -10,6 +10,8 @@ Rails.application.routes.draw do
 
   resources :rounds, only: [:show, :new, :create, :destroy] do
     resources :audiences, only: [:new, :create]
+    # Joining without an account, with the passcode if the meeting has one
+    resources :guests, only: [:new, :create]
     resources :agenda_items, only: [:index] do
       resources :votes, only: [:create]
     end
